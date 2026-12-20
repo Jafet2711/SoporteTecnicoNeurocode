@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Active Directory · Neurocode</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="servidores.css">
+<script src="repaso.js"></script>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="home" href="../index.html#servidores" title="Volver al inicio"><b>← Aula <span>TI</span></b></a>
+  <a href="#active-directory">Directorio</a>
+  <a href="#sesion">Inicio de sesión</a>
+  <a href="#repaso">Repaso</a>
+</div></nav>
+
+<header class="band hero" id="active-directory"><div class="wrap">
+  <div class="top">
+    <h1>Active Directory</h1>
+    <p class="lead">Los servicios de dominio de Active Directory (AD DS) permiten administrar usuarios, grupos y equipos desde un directorio común. Explora el ejemplo de una escuela.</p>
+  </div>
+  <h2>¿Cómo se organiza un dominio?</h2>
+  <p>Selecciona un elemento del árbol para descubrir su función. Los nombres son ficticios. Las directivas aparecen junto a las unidades donde se aplican.</p>
+  <div class="adgrid">
+    <div class="tree" id="tree"></div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+  </div>
+
+</div></header>
+<section class="band" id="sesion"><div class="wrap">
+  <h2>¿Qué pasa cuando inicias sesión en un dominio?</h2>
+  <p class="lead">Sigue el recorrido habitual de una PC conectada a la red de la escuela.</p>
+  <div class="route" id="route">
+    <div class="stop"><i>1</i><div><h3>Escribes usuario y contraseña</h3><p>En una PC que pertenece al dominio.</p></div></div>
+    <div class="stop"><i>2</i><div><h3>La PC busca al controlador</h3><p>Pregunta al DNS dónde está el DC.</p></div></div>
+    <div class="stop"><i>3</i><div><h3>El DC verifica</h3><p>Con Kerberos comprueba tu identidad y te da un "ticket".</p></div></div>
+    <div class="stop"><i>4</i><div><h3>Se aplican tus reglas</h3><p>Llegan las GPO y accedes a tus carpetas e impresoras.</p></div></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="repaso"><div class="wrap">
+  <h2>Repaso rápido</h2>
+  <p class="lead">Cinco preguntas para comprobar lo aprendido.</p>
+  <div class="quiz" id="quiz"></div>
+  <div class="quiz score"><span id="score">Aciertos: 0 de 5</span><button class="btn" id="reset">Reiniciar</button></div>
+</div></section>
+
+<footer>Neurocode · Active Directory</footer>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+/* ---------- árbol AD ---------- */
+const info = {
+  forest:{t:'Bosque',n:'Bosque escuela.local',d:'Es el nivel más alto de Active Directory. Agrupa uno o más dominios que confían entre sí y comparten el mismo esquema.',e:'Una universidad con varios campus podría tener un bosque con un dominio por campus.'},
+  domain:{t:'Dominio',n:'escuela.local',d:'Es el límite de administración: todos los usuarios y equipos que comparten la misma base de datos de AD y las mismas reglas de seguridad.',e:'Al "unir una PC al dominio", esa PC empieza a obedecer al dominio escuela.local.'},
+  dc:{t:'Controlador de dominio',n:'DC01',d:'Es el servidor que ejecuta Active Directory. Guarda la base de datos, verifica contraseñas y entrega permisos. Se recomienda tener al menos dos.',e:'Si DC01 se apaga y hay un DC02, los usuarios siguen iniciando sesión.'},
+  ou:{t:'Unidad organizativa (OU)',n:'',d:'Es una carpeta para ordenar objetos dentro del dominio. Sirve para delegar tareas y aplicar políticas a un conjunto de usuarios o equipos.',e:'Separar Docentes y Estudiantes permite darles reglas distintas.'},
+  user:{t:'Cuenta de usuario',n:'',d:'Representa a una persona. Tiene nombre de inicio de sesión, contraseña y datos como correo o departamento.',e:'Con una sola cuenta, el usuario entra a las PC del dominio donde tiene permiso.'},
+  group:{t:'Grupo',n:'',d:'Reúne usuarios para dar permisos de una sola vez, en lugar de uno por uno.',e:'Dar acceso a la carpeta "Calificaciones" al grupo G_Docentes y no a cada profesor.'},
+  pc:{t:'Cuenta de equipo',n:'',d:'Cada computadora unida al dominio también tiene su cuenta en AD, para que el dominio la reconozca y la administre.',e:'Las PCs del laboratorio reciben las mismas reglas automáticamente.'},
+  gpo:{t:'Directiva de grupo (GPO)',n:'',d:'Es un conjunto de reglas que se aplica automáticamente a usuarios o equipos de una OU: fondos de pantalla, contraseñas, programas, restricciones.',e:'Bloquear el Panel de control para todas las cuentas de Estudiantes.'}
+};
+const tree = {k:'forest',n:'Bosque escuela.local',c:[
+  {k:'domain',n:'Dominio escuela.local',c:[
+    {k:'dc',n:'DC01 · Controlador de dominio'},
+    {k:'ou',n:'OU Docentes',c:[{k:'user',n:'Ana Pérez'},{k:'user',n:'Luis Gómez'},{k:'group',n:'G_Docentes'}]},
+    {k:'ou',n:'OU Estudiantes',c:[{k:'gpo',n:'GPO Restricciones de alumno'},{k:'user',n:'María López'},{k:'group',n:'G_Estudiantes'}]},
+    {k:'ou',n:'OU Equipos',c:[{k:'pc',n:'LAB-PC01'},{k:'pc',n:'LAB-PC02'}]}
+  ]}
+]};
+let nid = 0;
+const renderNode = x => { const id = 'n'+(nid++); x.id = id;
+  return `<li><button class="node" id="${id}" data-k="${x.k}" data-n="${x.n}"><span class="dot k-${x.k}"></span>${x.n}</button>${x.c?`<ul>${x.c.map(renderNode).join('')}</ul>`:''}</li>`; };
+$('#tree').innerHTML = `<ul>${renderNode(tree)}</ul>`;
+function show(btn){
+  document.querySelectorAll('.node').forEach(b=>b.classList.toggle('on',b===btn));
+  const i = info[btn.dataset.k], d = $('#detail');
+  d.innerHTML = `<div class="tag"><span class="dot k-${btn.dataset.k}"></span></div><h3></h3><p></p><div class="eg"><b class="gold">Ejemplo: </b><span></span></div>`;
+  d.querySelector('.tag').append(i.t);
+  d.querySelector('h3').textContent = btn.dataset.n;
+  d.querySelector('p').textContent = i.d;
+  d.querySelector('.eg span').textContent = i.e;
+}
+$('#tree').addEventListener('click',e=>{const b=e.target.closest('.node'); if(b) show(b)});
+show(document.querySelector('.node[data-k="domain"]'));
+
+/* ruta de inicio de sesión: se ilumina paso a paso */
+const stops = [...document.querySelectorAll('.stop')];
+let si = 0;
+const lit = ()=>{ stops.forEach((s,i)=>s.classList.toggle('act',i===si)); si=(si+1)%stops.length };
+lit(); if(!reduce) setInterval(lit,1800);
+
+
+iniciarRepaso([
+  {q:'En Active Directory, ¿qué sirve para ordenar usuarios y equipos y aplicarles reglas?', o:['Bosque','Unidad organizativa (OU)','Puerto'], a:1, w:'Las OU son carpetas dentro del dominio a las que se vinculan GPO.'},
+  {q:'¿Qué servidor verifica tu contraseña al iniciar sesión en el dominio?', o:['Controlador de dominio','Servidor de archivos','Servidor web'], a:0, w:'El controlador de dominio ejecuta AD y valida tu identidad con Kerberos.'},
+  {q:'¿Cómo concedes acceso a una carpeta a todos los docentes?', o:['Con un grupo de seguridad','Con un registro DNS','Con una cuenta compartida'], a:0, w:'Asigna permisos al grupo y añade las cuentas de los docentes.'},
+  {q:'¿Qué permite aplicar una configuración común a los equipos de un aula?', o:['Una impresora','Una GPO','Un cable de red'], a:1, w:'Puedes vincular una directiva de grupo a la unidad organizativa del aula.'},
+  {q:'¿Qué servicio ayuda a localizar un controlador de dominio?', o:['Correo','Impresión','DNS'], a:2, w:'Los equipos consultan registros DNS para localizar los servicios del dominio.'}
+]);
+}
+</script>
+</body>
+</html>

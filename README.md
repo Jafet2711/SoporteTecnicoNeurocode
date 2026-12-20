@@ -11,7 +11,8 @@ Módulos interactivos de hardware e infraestructura, hechos solo con HTML, CSS y
 | `modulo1-componentes/memoria-ram.html` | Hardware · Memoria RAM |
 | `modulo1-componentes/fuente-de-poder.html` | Hardware · Fuente de poder |
 | `modulo1-componentes/tarjeta-grafica.html` | Hardware · Tarjetas de video |
-| `servidores-intro/` | Servidores · Servidores y Active Directory |
+| `servidores-intro/` | Servidores · Conceptos generales |
+| `servidores-intro/active-directory.html` | Servidores · Active Directory |
 
 ## Agregar el módulo 1
 
