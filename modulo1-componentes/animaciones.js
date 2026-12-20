@@ -42,12 +42,13 @@ document.querySelectorAll(".explorable, .decodificador").forEach(fig => {
   const texto = fig.querySelector(".figura-texto");
   const boton = fig.querySelector('[data-accion="pausa"]');
   const explicaciones = [
-    "1 · Buscar: la CPU trae la siguiente instrucción desde la RAM.",
-    "2 · Decodificar: la unidad de control interpreta qué significa la instrucción.",
-    "3 · Ejecutar: la ALU (unidad aritmético-lógica) hace el cálculo.",
-    "4 · Guardar: el resultado se escribe en un registro o se envía de vuelta a la RAM."
+    "1 · Buscar. La CPU obtiene la instrucción de sumar 5 y 3. Puede encontrarla en la caché o traerla de la memoria.",
+    "2 · Decodificar. La unidad de control identifica la operación de suma y los dos valores que necesita.",
+    "3 · Ejecutar. La unidad aritmético-lógica (ALU) calcula 5 + 3 = 8.",
+    "4 · Guardar. El resultado 8 queda en un registro de la CPU. El programa puede copiarlo a la memoria y mostrarlo en pantalla."
   ];
-  let paso = 0, pausado = false;
+  let paso = 0;
+  let timer;
 
   function mostrar() {
     pasos.forEach((p, i) => p.classList.toggle("activo", i === paso));
@@ -57,17 +58,27 @@ document.querySelectorAll(".explorable, .decodificador").forEach(fig => {
     dato.classList.toggle("procesando", paso === 2);
   }
 
-  setInterval(() => {
-    if (pausado) return;
-    paso = (paso + 1) % 4;
+  function avanzar() {
+    paso = (paso + 1) % pasos.length;
     mostrar();
-  }, 1800);
-  mostrar();
+  }
+
+  function pausa() {
+    clearInterval(timer);
+    timer = null;
+    boton.textContent = "▶ Reproducir";
+  }
 
   boton.addEventListener("click", () => {
-    pausado = !pausado;
-    boton.textContent = pausado ? "▶ Continuar" : "❚❚ Pausar";
+    if (timer) return pausa();
+    timer = setInterval(avanzar, 4500);
+    boton.textContent = "❚❚ Pausar";
   });
+  fig.querySelector('[data-accion="paso"]').addEventListener("click", () => {
+    pausa();
+    avanzar();
+  });
+  mostrar();
 })();
 
 /* ---------- 3. RAM: memoria volátil ---------- */
