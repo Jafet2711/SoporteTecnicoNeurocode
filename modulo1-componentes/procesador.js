@@ -59,6 +59,7 @@
     feedback.textContent = "";
     item.options.forEach((label, i) => {
       const button = document.createElement("button");
+      button.className = "btn";
       button.textContent = label;
       button.onclick = () => {
         const correct = i === item.answer;

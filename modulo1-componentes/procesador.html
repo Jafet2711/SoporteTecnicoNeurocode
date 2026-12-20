@@ -1,49 +1,35 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Procesador · Componentes de la computadora</title>
-  <link rel="stylesheet" href="styles.css">
-  <style>
-    :root { --celeste-oscuro:#1a3a6e; --celeste:#41699b; --celeste-claro:#eaf0fa; --amarillo:#8f6b07; }
-    h1,h2,h3 { color:#0f2547 }
-    .laboratorio { margin-top:20px; background:#0f2547; color:white; border:0 }
-    .laboratorio h3 { color:#f4cf59; margin-bottom:8px }
-    .laboratorio select, #options button { padding:10px; border:1px solid #8faace; border-radius:9px; font:inherit; cursor:pointer; background:white; color:#0f2547; max-width:100% }
-    .laboratorio select { display:block; margin-top:4px }
-    #photos,#options { display:grid; gap:6px; margin:18px 0 }
-    #photos span { background:#f4cf59; border-radius:5px; text-align:center; color:#0f2547; font-weight:bold }
-    #options button { text-align:left }
-    #options button:hover, #options button[aria-pressed=true] { background:#fbe6a2 }
-    #next { margin-top:14px }
-    @media(max-width:480px){ .figura {padding:14px} .deco-fila {font-size:1rem} }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procesador · Neurocode</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../hardware.css">
+<script defer src="../hardware.js"></script>
+<link rel="stylesheet" href="hardware-actividades.css">
 </head>
 <body>
-
-  <header class="hero hero-detalle">
-    <div class="contenedor">
-      <a class="volver" href="../index.html#hardware">&larr; Hardware</a>
-      <div class="detalle-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
-
-      <h1>Procesador</h1>
-      <p class="subtitulo">La CPU (Unidad Central de Procesamiento) ejecuta las instrucciones de los programas.</p>
-    </div>
-  </header>
-
-  <main class="contenedor angosto">
-
-    <section class="seccion">
-      <h2>¿Para qué sirve?</h2>
-      <p class="texto-grande">Realiza los cálculos y las operaciones lógicas, y coordina el trabajo del resto del sistema. Por ejemplo, cuando escribes <strong>5 + 3</strong> en la calculadora y pulsas el signo igual, el programa pide a la CPU que sume esos números.</p>
-    </section>
-
-    <section class="seccion">
-      <h2>¿Cómo calcula 5 + 3?</h2>
-
-<div class="figura" data-figura="ciclo">
-  <svg viewBox="0 0 600 240" role="img" aria-label="Animación del ciclo de instrucción del procesador">
+<nav aria-label="Secciones"><div class="wrap" id="navwrap">
+  <a class="home volver" href="../index.html#hardware"><b>← Aula <span>TI</span></b></a>
+  <a href="#inicio">Inicio</a>
+  <a href="#nucleos">Núcleos</a>
+  <a href="#tipos">Tipos</a>
+  <a href="#modelos">Modelos</a>
+  <a href="#ficha">Ficha técnica</a>
+  <a href="#practica">Práctica</a>
+</div><div id="bar"></div></nav>
+<main>
+<header class="band hero" id="inicio"><div class="wrap">
+  <div class="head">
+    <h1>Procesador</h1>
+    <p class="lead">La CPU (unidad central de procesamiento) ejecuta las instrucciones de los programas.</p>
+  </div>
+  <div class="explorer" data-figura="ciclo">
+    <div class="boardbox">
+      <svg viewBox="0 0 600 240" role="img" aria-label="Animación del ciclo de instrucción del procesador">
     <rect x="20" y="70" width="130" height="100" rx="12" class="bloque"/>
     <text x="85" y="115" class="svg-titulo">RAM</text>
     <text x="85" y="137" class="svg-sub">instrucciones</text>
@@ -58,20 +44,27 @@
     <g class="paso" data-paso="3"><rect x="360" y="175" width="200" height="34" rx="8"/><text x="460" y="197">4 · Guardar</text></g>
     <g class="dato"><circle cx="150" cy="120" r="10"/></g>
   </svg>
-  <p class="figura-texto" aria-live="polite">El procesador repite este ciclo miles de millones de veces por segundo.</p>
-  <div class="controles">
-    <button class="boton-mini" data-accion="pausa">▶ Reproducir</button>
-    <button class="boton-mini" data-accion="paso">Paso siguiente →</button>
+    </div>
+    <div class="lab panel">
+      <h3 class="tl">¿Cómo calcula 5 + 3?</h3>
+      <p class="figura-texto say" aria-live="polite"></p>
+      <div class="row">
+        <button class="btn" data-accion="pausa">▶ Reproducir</button>
+        <button class="btn go" data-accion="paso">Paso siguiente →</button>
+      </div>
+    </div>
   </div>
-  <p class="figura-nota">Un procesador de 3 GHz realiza 3000 millones de ciclos de reloj por segundo. Los cuatro pasos del dibujo resumen el trabajo de la CPU. Cada instrucción puede requerir varios ciclos y varias instrucciones pueden avanzar a la vez.</p>
-</div>
-    </section>
-
-    <section class="seccion">
-      <h2>¿Más núcleos siempre ahorran tiempo?</h2>
+  <div class="two mt">
+    <div><h2>¿Para qué sirve?</h2>
+      <p class="texto-grande">Realiza los cálculos y las operaciones lógicas, y coordina el trabajo del resto del sistema. Por ejemplo, cuando escribes <strong>5 + 3</strong> en la calculadora y pulsas el signo igual, el programa pide a la CPU que sume esos números.</p></div>
+    <div class="why"><p>Un procesador de 3 GHz realiza 3000 millones de ciclos de reloj por segundo. Los cuatro pasos del dibujo resumen el trabajo de la CPU. Cada instrucción puede requerir varios ciclos y varias instrucciones pueden avanzar a la vez.</p></div>
+  </div>
+</div></header>
+<section class="band alt" id="nucleos"><div class="wrap">
+  <h2>¿Más núcleos siempre ahorran tiempo?</h2>
       <p>Un núcleo es una unidad de la CPU que ejecuta instrucciones. Un hilo es una secuencia de trabajo. Algunos núcleos pueden atender dos hilos a la vez, pero ambos comparten recursos.</p>
-      <div class="figura laboratorio">
-        <h3>Prueba con ocho fotos</h3>
+      <div class="lab">
+        <h3 class="tl">Prueba con ocho fotos</h3>
         <p>Cada cuadro representa una foto. Cada fila muestra un turno de trabajo. En esta simulación, cada núcleo procesa una foto por turno.</p>
         <div class="controles">
           <label>Núcleos
@@ -84,66 +77,63 @@
         <div id="photos" aria-hidden="true"></div>
         <p id="estimate" role="status"></p>
       </div>
-    </section>
-
-    <section class="seccion">
-      <h2>Tipos</h2>
+</div></section>
+<section class="band" id="tipos"><div class="wrap">
+  <h2>Tipos</h2>
       <div class="tipos">
-        <article class="tipo">
+        <article class="card">
           <div class="tipo-dibujo"><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="45" y="10" width="70" height="70" rx="4" class="d-verde"/><rect x="55" y="20" width="50" height="50" rx="3" class="d-gris"/><text x="80" y="50" class="d-texto">IHS</text></svg></div>
-          <span class="tipo-etiqueta">Intel Core · AMD Ryzen</span>
+          <span class="lvl l2">Intel Core · AMD Ryzen</span>
           <h3>Escritorio</h3>
           <p>En muchas PC de escritorio puedes cambiar el procesador si la placa es compatible.</p>
         </article>
-        <article class="tipo">
+        <article class="card">
           <div class="tipo-dibujo"><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="35" y="22" width="90" height="46" rx="3" class="d-verde"/><rect x="62" y="32" width="36" height="26" rx="2" class="d-oscuro"/><text x="80" y="82" class="d-texto">soldado (BGA)</text></svg></div>
-          <span class="tipo-etiqueta">Bajo consumo</span>
+          <span class="lvl l2">Bajo consumo</span>
           <h3>Portátil</h3>
           <p>Normalmente vienen soldados a la placa. Priorizan la eficiencia y la duración de la batería.</p>
         </article>
-        <article class="tipo">
+        <article class="card">
           <div class="tipo-dibujo"><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="30" y="5" width="100" height="80" rx="4" class="d-verde"/><rect x="42" y="15" width="76" height="60" rx="3" class="d-gris"/><text x="80" y="50" class="d-texto">muchos núcleos</text></svg></div>
-          <span class="tipo-etiqueta">Intel Xeon · AMD EPYC</span>
+          <span class="lvl l2">Intel Xeon · AMD EPYC</span>
           <h3>Servidor</h3>
           <p>Suelen ofrecer muchos núcleos para atender solicitudes de varios usuarios a la vez.</p>
         </article>
-        <article class="tipo">
+        <article class="card">
           <div class="tipo-dibujo"><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="40" y="10" width="80" height="70" rx="4" class="d-suave d-linea"/><rect x="48" y="18" width="16" height="13" rx="2" class="d-oscuro"/><rect x="68" y="18" width="16" height="13" rx="2" class="d-oscuro"/><rect x="48" y="35" width="16" height="13" rx="2" class="d-oscuro"/><rect x="68" y="35" width="16" height="13" rx="2" class="d-oscuro"/><rect x="48" y="52" width="16" height="13" rx="2" class="d-oscuro"/><rect x="68" y="52" width="16" height="13" rx="2" class="d-oscuro"/><rect x="90" y="18" width="23" height="47" rx="2" class="d-acento"/><text x="101" y="76" class="d-texto">GPU</text></svg></div>
-          <span class="tipo-etiqueta">iGPU</span>
+          <span class="lvl l2">iGPU</span>
           <h3>Con o sin gráficos integrados</h3>
           <p>Algunos incluyen una GPU básica. Sin ella, el equipo necesita una tarjeta gráfica dedicada.</p>
         </article>
       </div>
-    </section>
+</div></section>
+<section class="band alt" id="modelos"><div class="wrap">
+  <h2>Cómo leer el nombre de un procesador</h2>
 
-    <section class="seccion">
-      <h2>Cómo leer el nombre de un procesador</h2>
-
-<div class="figura decodificador">
-  <p class="deco-titulo">Toca cada parte del nombre</p>
+<div class="lab decodificador">
+  <h3 class="tl">Toca cada parte del nombre</h3>
   <div class="deco-fila">
     <span class="deco-marca">Intel</span>
-    <button class="seg " data-titulo="Marca" data-texto="Core es la familia de procesadores para PC de Intel.">Core</button>
-    <button class="seg " data-titulo="Gama" data-texto="i3 = básica · i5 = media · i7 = alta · i9 = tope de gama. Compara también la generación y las pruebas de rendimiento.">i7</button>
+    <button class="btn seg " data-titulo="Marca" data-texto="Core es la familia de procesadores para PC de Intel.">Core</button>
+    <button class="btn seg " data-titulo="Gama" data-texto="i3 = básica · i5 = media · i7 = alta · i9 = tope de gama. Compara también la generación y las pruebas de rendimiento.">i7</button>
     <span class="deco-sep">-</span>
-    <button class="seg acento" data-titulo="Generación" data-texto="14 = 14.ª generación. Una generación más nueva suele ser más eficiente.">14</button>
-    <button class="seg " data-titulo="Modelo" data-texto="700 identifica el modelo dentro de esta serie.">700</button>
-    <button class="seg acento" data-titulo="Sufijo" data-texto="K = desbloqueado para overclock · F = sin gráficos integrados · H = laptop de alto rendimiento · U = laptop de bajo consumo.">K</button>
+    <button class="btn seg acento" data-titulo="Generación" data-texto="14 = 14.ª generación. Una generación más nueva suele ser más eficiente.">14</button>
+    <button class="btn seg " data-titulo="Modelo" data-texto="700 identifica el modelo dentro de esta serie.">700</button>
+    <button class="btn seg acento" data-titulo="Sufijo" data-texto="K = desbloqueado para overclock · F = sin gráficos integrados · H = laptop de alto rendimiento · U = laptop de bajo consumo.">K</button>
   </div>
   <div class="deco-fila">
     <span class="deco-marca">AMD</span>
-    <button class="seg " data-titulo="Marca" data-texto="Ryzen es la familia de procesadores para PC de AMD.">Ryzen</button>
-    <button class="seg " data-titulo="Gama" data-texto="3 = básica · 5 = media · 7 = alta · 9 = tope de gama.">7</button>
-    <button class="seg acento" data-titulo="Generación" data-texto="El primer número del modelo indica la serie: 7 = serie 7000.">7</button>
-    <button class="seg " data-titulo="Modelo" data-texto="800 identifica el modelo dentro de la serie 7000.">800</button>
-    <button class="seg acento" data-titulo="Sufijo" data-texto="X3D = memoria caché 3D extra, muy buena para juegos · G = gráficos integrados más potentes · X = alto rendimiento.">X3D</button>
+    <button class="btn seg " data-titulo="Marca" data-texto="Ryzen es la familia de procesadores para PC de AMD.">Ryzen</button>
+    <button class="btn seg " data-titulo="Gama" data-texto="3 = básica · 5 = media · 7 = alta · 9 = tope de gama.">7</button>
+    <button class="btn seg acento" data-titulo="Generación" data-texto="El primer número del modelo indica la serie: 7 = serie 7000.">7</button>
+    <button class="btn seg " data-titulo="Modelo" data-texto="800 identifica el modelo dentro de la serie 7000.">800</button>
+    <button class="btn seg acento" data-titulo="Sufijo" data-texto="X3D = memoria caché 3D extra, muy buena para juegos · G = gráficos integrados más potentes · X = alto rendimiento.">X3D</button>
   </div>
-  <div class="figura-info" aria-live="polite"><strong>Elige una parte</strong><p>El nombre de un procesador no es al azar: cada número y letra te dice algo.</p></div>
+  <div class="figura-info say" aria-live="polite"><strong>Elige una parte</strong><p>El nombre de un procesador no es al azar: cada número y letra te dice algo.</p></div>
 </div>
-    </section>
-
-    <section class="seccion">
-      <h2>Qué debes revisar</h2>
+</div></section>
+<section class="band" id="ficha"><div class="wrap">
+  <h2>Qué debes revisar</h2>
       <dl class="lista-revisar">
         <div class="fila"><dt>Núcleos e hilos</dt><dd>Revisa si tus programas pueden repartir el trabajo entre varios núcleos.</dd></div>
         <div class="fila"><dt>Frecuencia (GHz)</dt><dd>Cuenta ciclos por segundo. Dos diseños distintos pueden hacer diferente cantidad de trabajo a la misma frecuencia.</dd></div>
@@ -151,34 +141,24 @@
         <div class="fila"><dt>TDP (W)</dt><dd>Es una referencia térmica para elegir la refrigeración. El consumo máximo puede ser mayor.</dd></div>
         <div class="fila"><dt>Socket</dt><dd>Comprueba el zócalo, la lista de CPU compatibles y la versión de BIOS que exige la placa.</dd></div>
       </dl>
-    </section>
-
-    <aside class="dato-clave">
-      <strong>Dato clave</strong>
-      <p>En Intel, la letra «F» al final del modelo (por ejemplo, Core i5-14400F) indica que no tiene gráficos integrados. Sin tarjeta gráfica dedicada, ese equipo no dará imagen.</p>
-    </aside>
-
-    <section class="seccion">
-      <h2>Práctica de soporte técnico</h2>
-      <div class="figura laboratorio">
+  <aside class="why tip"><p>En Intel, la letra «F» al final del modelo (por ejemplo, Core i5-14400F) indica que no tiene gráficos integrados. Sin tarjeta gráfica dedicada, ese equipo no dará imagen.</p></aside>
+</div></section>
+<section class="band alt" id="practica"><div class="wrap">
+  <h2>Práctica de soporte técnico</h2>
+      <div class="lab">
         <p id="case"></p>
         <div id="options"></div>
         <p id="feedback" role="status"></p>
-        <button class="boton-mini" id="next" hidden>Siguiente caso →</button>
+        <button class="btn go" id="next" hidden>Siguiente caso →</button>
       </div>
-    </section>
-
-    <nav class="nav-componentes" aria-label="Navegación entre componentes">
-      <a class="boton-secundario" href="../placas-madre/index.html">&larr; Placas madre</a>
-      <a class="boton-primario" href="../index.html#hardware">Hardware &rarr;</a>
-    </nav>
-  </main>
-
-  <footer class="pie">
-    <p>Instituto Tecnológico Neurocode · Soporte y mantenimiento de PC y laptops</p>
-  </footer>
-
-  <script src="animaciones.js"></script>
-  <script src="procesador.js"></script>
+</div></section>
+<div class="row links">
+  <a class="btn" href="../placas-madre/index.html">← Placas madre</a>
+  <a class="btn dark" href="../index.html#hardware">Hardware →</a>
+</div>
+</main>
+<footer>Neurocode · Procesador</footer>
+<script src="animaciones.js"></script>
+<script src="procesador.js"></script>
 </body>
 </html>

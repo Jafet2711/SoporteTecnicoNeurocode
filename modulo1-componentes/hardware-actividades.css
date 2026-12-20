@@ -1,0 +1,31 @@
+.steps,.tipos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:14px;margin-top:24px}
+summary{cursor:pointer;color:white;font-weight:600}
+a.btn{display:inline-block;text-decoration:none;margin-top:24px}
+.links{justify-content:center;padding:0 16px 32px}
+.boardbox text{font-family:Inter,system-ui,sans-serif}
+[data-figura] text{text-anchor:middle;font-size:17px;fill:var(--navy)}
+.bloque{fill:white;stroke:var(--navy2);stroke-width:2}
+.svg-titulo,.paso.activo{font-weight:700}
+.bus{stroke:var(--navy2);stroke-width:3;stroke-dasharray:7 4}
+.paso rect{fill:#e8eef9}
+.paso.activo rect,.dato{fill:var(--gold2)}
+.dato{transition:transform .55s ease}
+.figura-texto{min-height:106px}
+.lab .btn.activa,.lab #options button[aria-pressed=true]{background:var(--gold2);color:var(--navy)}
+.deco-fila,.controles{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:18px}
+.deco-marca{font-size:20px;font-weight:600;width:64px}
+.lab select{display:block;padding:9px;border-radius:10px;font:inherit;max-width:100%;color:var(--navy)}
+.lab label{max-width:100%}
+#photos,#options{display:grid;gap:6px;margin:18px 0}
+#photos span{background:var(--gold2);border-radius:6px;text-align:center;color:var(--navy);font-weight:bold}
+#options button{border-radius:10px;text-align:left}
+#options button:disabled{opacity:1}
+.fila{display:grid;grid-template-columns:1fr 3fr;gap:12px;padding:14px;border-bottom:1px solid var(--line)}
+dt{font-weight:600;color:var(--navy)}
+dd{margin:0}
+@media(max-width:600px){
+  .fila{grid-template-columns:1fr}
+  .deco-marca{width:100%}
+  .lab .seg{padding:7px 10px}
+  .deco-fila{gap:4px}
+}

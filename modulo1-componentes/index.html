@@ -1,45 +1,80 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Componentes de la computadora</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Componentes de la computadora · Neurocode</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../hardware.css">
+<script defer src="../hardware.js"></script>
+<link rel="stylesheet" href="hardware-actividades.css">
 </head>
 <body>
-
-  <header class="hero">
-    <div class="contenedor">
-      <a href="../index.html#hardware" style="color:inherit">← Aula TI</a>
-      <h1>Componentes de la computadora</h1>
-      <p class="subtitulo">Repaso general de la PC</p>
+<nav aria-label="Secciones"><div class="wrap" id="navwrap">
+  <a class="home volver" href="../index.html#hardware"><b>← Aula <span>TI</span></b></a>
+  <a href="#inicio">Inicio</a>
+  <a href="#recorrido">Recorrido</a>
+  <a href="#practica">Práctica</a>
+</div><div id="bar"></div></nav>
+<main>
+<header class="band hero" id="inicio"><div class="wrap">
+  <div class="head">
+    <h1>Componentes de la computadora</h1>
+    <p class="lead">Repaso general de la PC. Sigue el recorrido de los datos desde que pulsas una tecla hasta que guardas un archivo.</p>
+  </div>
+  <div class="explorer">
+    <div class="boardbox">
+      <svg viewBox="0 0 600 310" role="img" aria-label="Equipo de escritorio con monitor, teclado y torre">
+        <rect x="55" y="34" width="328" height="192" rx="12" fill="#0f2547"/>
+        <path d="M198 225v19h-38v8h118v-8h-38v-19" fill="#53688b"/>
+        <rect x="69" y="48" width="300" height="160" rx="5" fill="#1a3a6e"/>
+        <rect x="118" y="68" width="202" height="118" rx="6" fill="white"/>
+        <path d="M118 85h202" stroke="#dfe4ee" stroke-width="2"/>
+        <text x="140" y="123" font-size="21" fill="#0f2547">Neurocode</text>
+        <path class="blink" d="M262 104v23" stroke="#c9a227" stroke-width="3"/>
+        <path d="M140 146h150m-150 16h110" stroke="#dfe4ee" stroke-width="6"/>
+        <rect x="416" y="34" width="130" height="242" rx="12" fill="#0f2547"/>
+        <circle cx="481" cy="104" r="43" fill="#1a3a6e" stroke="#53688b" stroke-width="4"/>
+        <circle cx="481" cy="104" r="22" fill="none" stroke="#7892bc" stroke-width="21" stroke-dasharray="15 8"/>
+        <path d="M440 184h82m-82 20h82m-82 20h54" stroke="#416294" stroke-width="7"/>
+        <circle class="blink" cx="520" cy="251" r="6" fill="#e2bd45"/>
+        <path d="M92 262h254l12 31H80Z" fill="#13305c"/>
+        <path d="M101 272h236m-240 10h244" stroke="#9fb0cc" stroke-width="6" stroke-dasharray="13 4"/>
+      </svg>
     </div>
-  </header>
-
-  <main class="contenedor">
-    <section class="seccion">
-      <h2>¿Cómo funciona una PC?</h2>
-      <p>Una computadora personal recibe datos, los procesa y presenta resultados. El hardware reúne las partes físicas del equipo. El software proporciona las instrucciones que esas partes ejecutan.</p>
-    </section>
-    <section class="seccion">
-      <h2>De una tecla a un documento</h2>
-      <p>Imagina que escribes tu nombre en un documento y lo guardas para entregarlo mañana.</p>
-      <ol style="padding:1rem 0 1rem 1.5rem">
-        <li><strong>Entrada.</strong> Al pulsar una tecla, el teclado envía una señal a la computadora.</li>
-        <li><strong>Procesamiento.</strong> El sistema interpreta la pulsación y el editor añade una letra al texto que tienes abierto.</li>
-        <li><strong>Salida.</strong> La pantalla muestra la letra en la posición del cursor.</li>
-        <li><strong>Almacenamiento.</strong> Al guardar, la PC registra el documento en un archivo que podrás abrir después de apagar el equipo.</li>
-      </ol>
-      <p>Dentro del equipo, la placa madre conecta las piezas que intercambian estos datos y distribuye la energía que necesitan.</p>
-    </section>
-    <section class="seccion">
-      <h2>Comprueba lo aprendido</h2>
-      <details>
-        <summary>Si ves tu nombre en pantalla, ¿ya está guardado?</summary>
-        <p>Ver el texto confirma que la pantalla muestra el resultado. Para conservarlo, guarda el documento o comprueba que el guardado automático haya terminado.</p>
-      </details>
-    </section>
-    <footer style="padding:2rem 0"><a href="../placas-madre/index.html">Explorar placas madre →</a></footer>
-  </main>
+    <div class="lab panel">
+      <h3>¿Cómo funciona una PC?</h3>
+      <p>Una computadora personal recibe datos, los procesa y presenta resultados.</p>
+      <div class="x"><b>Hardware</b> reúne las partes físicas del equipo.</div>
+      <div class="x"><b>Software</b> proporciona las instrucciones que esas partes ejecutan.</div>
+    </div>
+  </div>
+</div></header>
+<section class="band alt" id="recorrido"><div class="wrap">
+  <span class="lvl l1">Básico</span>
+  <div class="head">
+    <h2>De una tecla a un documento</h2>
+    <p class="lead">Imagina que escribes tu nombre en un documento y lo guardas para entregarlo mañana.</p>
+  </div>
+  <div class="steps">
+      <article class="card"><span class="lvl l2">01</span><h3>Entrada</h3><p>Al pulsar una tecla, el teclado envía una señal a la computadora.</p></article>
+      <article class="card"><span class="lvl l2">02</span><h3>Procesamiento</h3><p>El sistema interpreta la pulsación y el editor añade una letra al texto que tienes abierto.</p></article>
+      <article class="card"><span class="lvl l2">03</span><h3>Salida</h3><p>La pantalla muestra la letra en la posición del cursor.</p></article>
+      <article class="card"><span class="lvl l2">04</span><h3>Almacenamiento</h3><p>Al guardar, la PC registra el documento en un archivo que podrás abrir después de apagar el equipo.</p></article>
+  </div>
+  <div class="why"><p>Dentro del equipo, la placa madre conecta las piezas que intercambian estos datos y distribuye la energía que necesitan.</p></div>
+</div></section>
+<section class="band" id="practica"><div class="wrap">
+  <h2>Comprueba lo aprendido</h2>
+  <details class="lab">
+    <summary>Si ves tu nombre en pantalla, ¿ya está guardado?</summary>
+    <p class="say">Ver el texto confirma que la pantalla muestra el resultado. Para conservarlo, guarda el documento o comprueba que el guardado automático haya terminado.</p>
+  </details>
+  <a class="btn dark" href="../placas-madre/index.html">Explorar placas madre →</a>
+</div></section>
+</main>
+<footer>Neurocode · Componentes de la computadora</footer>
 </body>
 </html>

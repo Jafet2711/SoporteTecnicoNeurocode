@@ -223,18 +223,6 @@ safe('fpanel', () => {
   render();
 });
 
-/* ================= navegación ================= */
-safe('nav', () => {
-  const links = $$('#navwrap a[href^="#"]'), secs = links.map(a => document.querySelector(a.getAttribute('href')));
-  const on = () => {
-    const h = document.documentElement, p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
-    $('#bar').style.width = p * 100 + '%';
-    let cur = 0; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 120) cur = i; });
-    links.forEach((a, i) => a.classList.toggle('cur', i === cur));
-  };
-  addEventListener('scroll', on, {passive: true}); on();
-});
-
 safe('p1', () => {
   const b2 = $('#board2'); drawBoard(b2);
   const ids = comps.map(c => c.id);
