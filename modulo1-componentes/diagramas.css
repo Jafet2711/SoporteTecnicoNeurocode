@@ -1,0 +1,26 @@
+@import url("styles.css") layer(diagramas);
+
+.band.hero {text-align:left}
+:root {
+  --celeste: #41699b;
+  --celeste-oscuro: #1a3a6e;
+  --celeste-claro: #e8eef9;
+  --amarillo: #8f6b07;
+  --texto-suave: #56627a;
+}
+.figura {background:white;border-radius:18px;margin-top:22px}
+.figura svg {max-width:740px;margin:auto}
+.figura .figura-texto {min-height:0}
+.figura .btn.activo,.figura .btn.activa {background:var(--navy);color:white}
+.figura .figura-info {background:var(--navy);color:var(--gold2)}
+.figura .figura-info p {color:white}
+.figura .memorias,.figura .lienzos {max-width:680px;margin:auto}
+.figura .celdas {max-width:230px;margin:auto}
+.figura .calc-resultado {grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.figura .parte:focus-visible {outline:2px solid var(--gold)}
+@media(max-width:600px){
+  .figura .lienzos,.figura .memorias {grid-template-columns:1fr 1fr;gap:6px}
+  .figura .lienzo-caja,.figura .memoria {padding:6px}
+  .figura .celdas {gap:2px}
+  .figura .lienzo {gap:1px}
+}

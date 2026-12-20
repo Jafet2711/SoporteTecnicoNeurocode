@@ -8,6 +8,9 @@ Módulos interactivos de hardware e infraestructura, hechos solo con HTML, CSS y
 | `modulo1-componentes/` | Hardware · Componentes de la computadora (repaso general) |
 | `placas-madre/` | Hardware · Placas madre |
 | `modulo1-componentes/procesador.html` | Hardware · Procesador |
+| `modulo1-componentes/memoria-ram.html` | Hardware · Memoria RAM |
+| `modulo1-componentes/fuente-de-poder.html` | Hardware · Fuente de poder |
+| `modulo1-componentes/tarjeta-grafica.html` | Hardware · Tarjetas de video |
 | `servidores-intro/` | Servidores · Servidores y Active Directory |
 
 ## Agregar el módulo 1
