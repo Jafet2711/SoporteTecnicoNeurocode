@@ -5,9 +5,9 @@ Módulos interactivos de hardware e infraestructura, hechos solo con HTML, CSS y
 | Carpeta | Módulo |
 |---|---|
 | `index.html` | Pantalla principal: elige el módulo |
-| `modulo1-componentes/` | Módulo 1: Componentes de la computadora |
-| `placas-madre/` | Módulo 2: Placas madre, de cero a experto |
-| `servidores-intro/` | Módulo 3: Servidores y Active Directory |
+| `modulo1-componentes/` | Hardware · Componentes de la computadora (repaso general) |
+| `placas-madre/` | Hardware · Placas madre |
+| `servidores-intro/` | Servidores · Servidores y Active Directory |
 
 ## Agregar el módulo 1
 
